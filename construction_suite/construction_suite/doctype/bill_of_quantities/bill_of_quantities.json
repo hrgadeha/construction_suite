@@ -165,6 +165,7 @@
   "notes",
   "project_planning_section",
   "milestones",
+  "planned_working_days",
   "planned_total_days",
   "planned_total_cost"
  ],
@@ -255,7 +256,7 @@
    "fieldname": "section_break_pflf",
    "fieldtype": "Section Break",
    "hide_border": 1,
-   "label": "🕳️ Coring Scope"
+   "label": "\ud83d\udd73\ufe0f Coring Scope"
   },
   {
    "fieldname": "no_of_holes",
@@ -1069,11 +1070,21 @@
   },
   {
    "default": "0",
+   "description": "Actual days with at least one milestone in progress (gaps between milestones are excluded, overlapping days counted once)",
+   "fieldname": "planned_working_days",
+   "fieldtype": "Float",
+   "label": "Planned Working Days",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
    "fieldname": "planned_total_days",
    "fieldtype": "Float",
    "label": "Planned Total Days",
    "non_negative": 1,
-   "read_only": 1
+   "read_only": 1,
+   "description": "Overall project duration: first milestone start to last milestone end, including gaps"
   },
   {
    "default": "0",
@@ -1129,7 +1140,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-09-15 19:04:57.799288",
+ "modified": "2026-12-01 18:18:24.751253",
  "modified_by": "Administrator",
  "module": "Construction Suite",
  "name": "Bill of Quantities",

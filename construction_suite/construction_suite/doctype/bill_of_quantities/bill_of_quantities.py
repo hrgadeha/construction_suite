@@ -10,6 +10,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import date_diff, flt, getdate
 
+from construction_suite.construction_suite.doctype.project_planning.project_planning import count_working_days
+
 DIAMETER_HOLES_PER_DAY_BREAKPOINTS = [
 	(300, 6),
 	(500, 3),
@@ -75,6 +77,7 @@ class BillofQuantities(Document):
 		self.calculate_grand_total()
 		self.calculate_milestone_days()
 		self.calculate_planned_total_days()
+		self.planned_working_days = count_working_days(self.milestones)
 		self.calculate_milestone_costs()
 		self.calculate_planned_total_cost()
 

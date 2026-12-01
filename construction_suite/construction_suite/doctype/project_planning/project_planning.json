@@ -17,6 +17,7 @@
   "project_reference",
   "section_break_fpwe",
   "project_planning_milestones",
+  "planned_working_days",
   "planned_total_days"
  ],
  "fields": [
@@ -95,16 +96,26 @@
   },
   {
    "default": "0",
+   "description": "Actual days with at least one milestone in progress (gaps between milestones are excluded, overlapping days counted once)",
+   "fieldname": "planned_working_days",
+   "fieldtype": "Int",
+   "label": "Planned Working Days",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
    "fieldname": "planned_total_days",
    "fieldtype": "Int",
    "label": "Planned Total Days",
-   "read_only": 1
+   "read_only": 1,
+   "description": "Overall project duration: first milestone start to last milestone end, including gaps"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-08-19 18:32:07.924141",
+ "modified": "2026-12-01 18:18:24.751253",
  "modified_by": "Administrator",
  "module": "Construction Suite",
  "name": "Project Planning",

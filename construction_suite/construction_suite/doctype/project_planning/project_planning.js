@@ -43,6 +43,7 @@ function calculate_milestone_row_days(frm, cdt, cdn) {
 
 function calculate_planned_total_days(frm) {
 	const milestones = frm.doc.project_planning_milestones || [];
+	frm.set_value("planned_working_days", calculate_planned_working_days(milestones));
 	const start_dates = milestones.map((row) => row.start_date).filter(Boolean);
 	const end_dates = milestones.map((row) => row.end_date).filter(Boolean);
 
@@ -69,6 +70,7 @@ function create_boq_from_project_planning(frm) {
 		doc.project_reference = frm.doc.project_reference;
 		doc.project_planning = frm.doc.name;
 		doc.planned_total_days = frm.doc.planned_total_days;
+		doc.planned_working_days = frm.doc.planned_working_days;
 
 		(frm.doc.project_planning_milestones || []).forEach((row) => {
 			const child = frappe.model.add_child(doc, "Bill of Quantities Milestone", "milestones");
@@ -78,4 +80,29 @@ function create_boq_from_project_planning(frm) {
 			child.total_days = row.total_days;
 		});
 	});
+}
+
+function calculate_planned_working_days(milestones) {
+	// Distinct days covered by at least one milestone: gaps excluded, overlaps counted once.
+	const ranges = milestones
+		.filter((row) => row.start_date && row.end_date && row.end_date >= row.start_date)
+		.map((row) => [row.start_date, row.end_date])
+		.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+
+	let total = 0;
+	let current = null;
+	ranges.forEach(([start, end]) => {
+		if (!current || start > current[1]) {
+			if (current) {
+				total += frappe.datetime.get_diff(current[1], current[0]) + 1;
+			}
+			current = [start, end];
+		} else if (end > current[1]) {
+			current[1] = end;
+		}
+	});
+	if (current) {
+		total += frappe.datetime.get_diff(current[1], current[0]) + 1;
+	}
+	return total;
 }

@@ -328,6 +328,7 @@ function style_milestone_assign_button(frm) {
 
 function calculate_planned_total_days(frm) {
 	const milestones = frm.doc.milestones || [];
+	frm.set_value("planned_working_days", calculate_planned_working_days(milestones));
 	const start_dates = milestones.map((row) => row.start_date).filter(Boolean);
 	const end_dates = milestones.map((row) => row.end_date).filter(Boolean);
 
@@ -1704,4 +1705,29 @@ function inject_boq_select_cards_style() {
 			}
 		`)
 		.appendTo("head");
+}
+
+function calculate_planned_working_days(milestones) {
+	// Distinct days covered by at least one milestone: gaps excluded, overlaps counted once.
+	const ranges = milestones
+		.filter((row) => row.start_date && row.end_date && row.end_date >= row.start_date)
+		.map((row) => [row.start_date, row.end_date])
+		.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+
+	let total = 0;
+	let current = null;
+	ranges.forEach(([start, end]) => {
+		if (!current || start > current[1]) {
+			if (current) {
+				total += frappe.datetime.get_diff(current[1], current[0]) + 1;
+			}
+			current = [start, end];
+		} else if (end > current[1]) {
+			current[1] = end;
+		}
+	});
+	if (current) {
+		total += frappe.datetime.get_diff(current[1], current[0]) + 1;
+	}
+	return total;
 }
