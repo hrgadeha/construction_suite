@@ -331,6 +331,8 @@ function draw_site_progress_chart($wrapper, data) {
 	new frappe.Chart(el, {
 		type: "line",
 		height: 240,
+		// the draw-in animation can leave every point at 0 when the tab is built off-screen
+		animate: 0,
 		data: {
 			labels: chart.labels,
 			datasets: [
