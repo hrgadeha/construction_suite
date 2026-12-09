@@ -28,7 +28,8 @@ def validate_project(doc, method=None):
 	package = (doc.get("custom_package") or "").strip().upper()
 	doc.custom_contract_code = contract_code or None
 	doc.custom_package = package or None
-	doc.custom_project_code = "-".join(part for part in (contract_code, package) if part) or None
+	# no contract code yet: no Project ID (package alone, e.g. the MAIN default, is not an ID)
+	doc.custom_project_code = "-".join(part for part in (contract_code, package) if part) if contract_code else None
 
 	if doc.custom_project_code:
 		duplicate = frappe.db.get_value(
