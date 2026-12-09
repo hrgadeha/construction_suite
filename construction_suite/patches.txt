@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 construction_suite.patches.v0_0.setup_construction_expense_masters
 construction_suite.patches.v0_0.setup_construction_revenue_masters
+construction_suite.patches.v0_0.setup_site_progress_masters

@@ -1,0 +1,82 @@
+<style>
+	.wu { font-family: "Helvetica Neue", Arial, sans-serif; color: #1a2733; font-size: 11px; }
+	.wu h2 { font-size: 18px; margin: 0 0 2px; color: #0a2540; }
+	.wu .wu-sub { color: #5c6b7a; margin-bottom: 12px; }
+	.wu .wu-kpis { display: flex; gap: 8px; margin-bottom: 14px; }
+	.wu .wu-kpi { flex: 1; border: 1px solid #e3e8ee; border-radius: 6px; padding: 8px 10px; }
+	.wu .wu-kpi .v { font-size: 18px; font-weight: 700; color: #0a2540; }
+	.wu .wu-kpi .l { color: #5c6b7a; font-size: 10px; }
+	.wu table { width: 100%; border-collapse: collapse; }
+	.wu th { background: #0a2540; color: #fff; text-align: left; padding: 5px 6px; font-size: 10px; }
+	.wu td { border-bottom: 1px solid #e3e8ee; padding: 5px 6px; font-size: 10px; }
+	.wu .num { text-align: right; }
+	.wu .bar { height: 6px; background: #e3e8ee; border-radius: 3px; }
+	.wu .bar > div { height: 6px; background: #0a2540; border-radius: 3px; }
+	.wu .note { color: #5c6b7a; font-size: 9px; margin-top: 10px; }
+</style>
+
+{% var reported = 0, delays = 0, holds = 0, mandays = 0;
+for (var i = 0; i < data.length; i++) {
+	if (!data[i].project) { continue; }
+	if (data[i].reports_in_period) { reported++; }
+	delays += flt(data[i].delay_hours); holds += cint(data[i].open_qa_holds); mandays += cint(data[i].man_days);
+} %}
+
+<div class="wu">
+	<h2>{%= __("Weekly Progress Update") %}</h2>
+	<div class="wu-sub">
+		{%= frappe.datetime.str_to_user(filters.from_date) %} – {%= frappe.datetime.str_to_user(filters.to_date) %}
+		{% if (filters.project_type) { %} · {%= filters.project_type %}{% } %}
+		{% if (filters.site_team) { %} · {%= filters.site_team %}{% } %}
+		{% if (filters.contract_code) { %} · {%= filters.contract_code %}{% } %}
+	</div>
+
+	<div class="wu-kpis">
+		<div class="wu-kpi"><div class="v">{%= reported %} / {%= data.length %}</div><div class="l">{%= __("Projects that reported") %}</div></div>
+		<div class="wu-kpi"><div class="v">{%= mandays %}</div><div class="l">{%= __("Man-days") %}</div></div>
+		<div class="wu-kpi"><div class="v">{%= flt(delays, 1) %}</div><div class="l">{%= __("Delay hours") %}</div></div>
+		<div class="wu-kpi"><div class="v">{%= holds %}</div><div class="l">{%= __("Open QA holds") %}</div></div>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th>{%= __("Project ID") %}</th>
+				<th>{%= __("Project") %}</th>
+				<th>{%= __("Team") %}</th>
+				<th>{%= __("Unit") %}</th>
+				<th class="num">{%= __("Contract") %}</th>
+				<th class="num">{%= __("Previous") %}</th>
+				<th class="num">{%= __("This Period") %}</th>
+				<th class="num">{%= __("Cumulative") %}</th>
+				<th style="width:110px">{%= __("% Complete") %}</th>
+				<th class="num">{%= __("Balance") %}</th>
+				<th>{%= __("Last Report") %}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for (var i = 0; i < data.length; i++) { var r = data[i]; if (!r.project) { continue; } %}
+			<tr>
+				<td><b>{%= r.project_code %}</b></td>
+				<td>{%= r.project_name %}</td>
+				<td>{%= r.site_team || "" %}</td>
+				<td>{%= r.uom || "" %}</td>
+				<td class="num">{%= flt(r.contract_qty, 2) %}</td>
+				<td class="num">{%= flt(r.previous_qty, 2) %}</td>
+				<td class="num"><b>{%= flt(r.this_period_qty, 2) %}</b></td>
+				<td class="num">{%= flt(r.cumulative_qty, 2) %}</td>
+				<td>
+					<div class="bar"><div style="width:{%= Math.min(flt(r.percent_complete), 100) %}%"></div></div>
+					{%= flt(r.percent_complete, 1) %}%
+				</td>
+				<td class="num">{%= r.balance_qty === null || r.balance_qty === undefined ? "–" : flt(r.balance_qty, 2) %}</td>
+				<td>{%= r.last_report ? frappe.datetime.str_to_user(r.last_report) : "–" %}</td>
+			</tr>
+			{% } %}
+		</tbody>
+	</table>
+
+	<div class="note">
+		{%= __("Previous = everything approved before the period start. Only approved Daily Progress Reports in each project's progress unit count towards % complete (lump-sum mobilisation is left out).") %}
+	</div>
+</div>

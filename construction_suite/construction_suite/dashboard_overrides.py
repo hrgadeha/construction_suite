@@ -48,11 +48,10 @@ def get_sales_order_dashboard_data(data=None):
 
 def get_project_dashboard_data(data=None):
 	return {
-		"heatmap": True,
-		"heatmap_message": _("This is based on the Time Sheets created against this project"),
 		"fieldname": "project",
 		"transactions": [
-			{"label": _("Project"), "items": ["Task", "Timesheet", "Project Update"]},
+			{"label": _("Project"), "items": ["Task"]},
+			{"label": _("Site Progress"), "items": ["Daily Progress Report"]},
 			{"label": _("Sales"), "items": ["Sales Order", "Sales Invoice"]},
 			{"label": _("Purchase"), "items": ["Purchase Order", "Purchase Invoice"]},
 			{"label": _("Budget"), "items": ["Budget"]},

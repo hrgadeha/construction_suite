@@ -1,0 +1,573 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "header_section",
+  "report_date",
+  "project",
+  "project_code",
+  "project_name",
+  "column_break_header_1",
+  "site_team",
+  "reported_by",
+  "company",
+  "is_opening",
+  "column_break_header_2",
+  "work_start",
+  "work_end",
+  "weather_am",
+  "weather_pm",
+  "work_section",
+  "work_items",
+  "total_qty_today",
+  "coring_section",
+  "obstruction_type",
+  "casing_diameter",
+  "rt_machine",
+  "column_break_coring_1",
+  "casing_pitches",
+  "depth_reached",
+  "final_depth",
+  "column_break_coring_2",
+  "pieces_lifted",
+  "weight_lifted",
+  "backfill_m3",
+  "backfill_trucks",
+  "resources_section",
+  "manpower",
+  "total_manpower",
+  "column_break_resources",
+  "machinery",
+  "delays_section",
+  "delays",
+  "total_delay_hours",
+  "qa_section",
+  "inspection_status",
+  "column_break_qa",
+  "witnessed_by",
+  "safety_section",
+  "toolbox_meeting",
+  "toolbox_attendees",
+  "column_break_safety_1",
+  "permits_in_use",
+  "column_break_safety_2",
+  "incidents",
+  "photos_section",
+  "photos",
+  "lookahead_section",
+  "next_target",
+  "remarks",
+  "column_break_signoff",
+  "checked_by",
+  "checked_on",
+  "settings_section",
+  "show_manpower",
+  "show_machinery",
+  "show_weather",
+  "show_coring",
+  "show_delays",
+  "show_qa",
+  "show_safety",
+  "show_photos",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "header_section",
+   "fieldtype": "Section Break",
+   "label": "A. Report Header"
+  },
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Report Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "project_code",
+   "fieldtype": "Data",
+   "label": "Project ID",
+   "fetch_from": "project.custom_project_code",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "label": "Project Name",
+   "fetch_from": "project.project_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_header_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "site_team",
+   "fieldtype": "Data",
+   "label": "Site Team",
+   "fetch_from": "project.custom_site_team",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reported_by",
+   "fieldtype": "Link",
+   "label": "Reported By",
+   "options": "User",
+   "default": "__user",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_opening",
+   "fieldtype": "Check",
+   "label": "Opening Balance",
+   "description": "Tick for the first report of a project that started before the ERP. Its quantities count as Previous."
+  },
+  {
+   "fieldname": "column_break_header_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "work_start",
+   "fieldtype": "Time",
+   "label": "Working From",
+   "default": "08:00:00"
+  },
+  {
+   "fieldname": "work_end",
+   "fieldtype": "Time",
+   "label": "Working To",
+   "default": "19:00:00"
+  },
+  {
+   "fieldname": "weather_am",
+   "fieldtype": "Select",
+   "label": "Weather AM",
+   "options": "\nFine\nCloudy\nLight Rain\nHeavy Rain",
+   "depends_on": "eval:doc.show_weather"
+  },
+  {
+   "fieldname": "weather_pm",
+   "fieldtype": "Select",
+   "label": "Weather PM",
+   "options": "\nFine\nCloudy\nLight Rain\nHeavy Rain",
+   "depends_on": "eval:doc.show_weather"
+  },
+  {
+   "fieldname": "work_section",
+   "fieldtype": "Section Break",
+   "label": "B. Work Done Today"
+  },
+  {
+   "fieldname": "work_items",
+   "fieldtype": "Table",
+   "label": "Work Done",
+   "options": "Daily Progress Work Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_qty_today",
+   "fieldtype": "Float",
+   "label": "Total Qty Today",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coring_section",
+   "fieldtype": "Section Break",
+   "label": "C. Coring Point Details",
+   "depends_on": "eval:doc.show_coring"
+  },
+  {
+   "fieldname": "obstruction_type",
+   "fieldtype": "Link",
+   "label": "Obstruction Type",
+   "options": "Task Type"
+  },
+  {
+   "fieldname": "casing_diameter",
+   "fieldtype": "Data",
+   "label": "Casing Diameter"
+  },
+  {
+   "fieldname": "rt_machine",
+   "fieldtype": "Link",
+   "label": "RT Machine",
+   "options": "Item",
+   "fetch_from": "project.custom_main_machine",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "column_break_coring_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "casing_pitches",
+   "fieldtype": "Int",
+   "label": "Casing Pitches Installed Today",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "depth_reached",
+   "fieldtype": "Float",
+   "label": "Depth Reached Today (m)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "final_depth",
+   "fieldtype": "Float",
+   "label": "Final Coring Depth (m)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_coring_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pieces_lifted",
+   "fieldtype": "Int",
+   "label": "Pieces Lifted Out (nos)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "weight_lifted",
+   "fieldtype": "Float",
+   "label": "Approx. Weight Lifted (t)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "backfill_m3",
+   "fieldtype": "Float",
+   "label": "Backfill (m3)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "backfill_trucks",
+   "fieldtype": "Int",
+   "label": "Backfill Trucks",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "resources_section",
+   "fieldtype": "Section Break",
+   "label": "D. Manpower and E. Machinery"
+  },
+  {
+   "fieldname": "manpower",
+   "fieldtype": "Table",
+   "label": "Manpower by Trade",
+   "options": "Daily Progress Manpower",
+   "depends_on": "eval:doc.show_manpower"
+  },
+  {
+   "fieldname": "total_manpower",
+   "fieldtype": "Int",
+   "label": "Total Manpower",
+   "read_only": 1,
+   "depends_on": "eval:doc.show_manpower"
+  },
+  {
+   "fieldname": "column_break_resources",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "machinery",
+   "fieldtype": "Table",
+   "label": "Machinery",
+   "options": "Daily Progress Machinery",
+   "depends_on": "eval:doc.show_machinery"
+  },
+  {
+   "fieldname": "delays_section",
+   "fieldtype": "Section Break",
+   "label": "F. Delays and Instructions",
+   "depends_on": "eval:doc.show_delays"
+  },
+  {
+   "fieldname": "delays",
+   "fieldtype": "Table",
+   "label": "Delays",
+   "options": "Daily Progress Delay"
+  },
+  {
+   "fieldname": "total_delay_hours",
+   "fieldtype": "Float",
+   "label": "Total Delay (hrs)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qa_section",
+   "fieldtype": "Section Break",
+   "label": "G. QA / QC",
+   "depends_on": "eval:doc.show_qa"
+  },
+  {
+   "fieldname": "inspection_status",
+   "fieldtype": "Select",
+   "label": "Inspection Status",
+   "options": "\nNot Required\nPending\nQA Hold\nPassed\nFailed"
+  },
+  {
+   "fieldname": "column_break_qa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "witnessed_by",
+   "fieldtype": "Data",
+   "label": "Witnessed / Signed Off By",
+   "placeholder": "Name, company"
+  },
+  {
+   "fieldname": "safety_section",
+   "fieldtype": "Section Break",
+   "label": "H. Safety",
+   "depends_on": "eval:doc.show_safety"
+  },
+  {
+   "fieldname": "toolbox_meeting",
+   "fieldtype": "Check",
+   "label": "Toolbox Meeting Held"
+  },
+  {
+   "fieldname": "toolbox_attendees",
+   "fieldtype": "Int",
+   "label": "Toolbox Attendees",
+   "depends_on": "eval:doc.toolbox_meeting",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_safety_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "permits_in_use",
+   "fieldtype": "Data",
+   "label": "Permits in Use",
+   "placeholder": "e.g. Lifting, Hot Work"
+  },
+  {
+   "fieldname": "column_break_safety_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "incidents",
+   "fieldtype": "Small Text",
+   "label": "Incidents / Near Misses",
+   "default": "Nil"
+  },
+  {
+   "fieldname": "photos_section",
+   "fieldtype": "Section Break",
+   "label": "I. Photos",
+   "depends_on": "eval:doc.show_photos"
+  },
+  {
+   "fieldname": "photos",
+   "fieldtype": "Table",
+   "label": "Photos",
+   "options": "Daily Progress Photo"
+  },
+  {
+   "fieldname": "lookahead_section",
+   "fieldtype": "Section Break",
+   "label": "J. Look-ahead and Sign-off"
+  },
+  {
+   "fieldname": "next_target",
+   "fieldtype": "Small Text",
+   "label": "Next Day / This Week Target"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "column_break_signoff",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Checked By (PE)",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "label": "Checked On",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "settings_section",
+   "fieldtype": "Section Break",
+   "label": "Report Sections",
+   "collapsible": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_manpower",
+   "fieldtype": "Check",
+   "label": "Show Manpower",
+   "fetch_from": "project.custom_dpr_show_manpower",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_machinery",
+   "fieldtype": "Check",
+   "label": "Show Machinery",
+   "fetch_from": "project.custom_dpr_show_machinery",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_weather",
+   "fieldtype": "Check",
+   "label": "Show Weather",
+   "fetch_from": "project.custom_dpr_show_weather",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_coring",
+   "fieldtype": "Check",
+   "label": "Show Coring",
+   "fetch_from": "project.custom_dpr_show_coring",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_delays",
+   "fieldtype": "Check",
+   "label": "Show Delays",
+   "fetch_from": "project.custom_dpr_show_delays",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_qa",
+   "fieldtype": "Check",
+   "label": "Show Qa",
+   "fetch_from": "project.custom_dpr_show_qa",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_safety",
+   "fieldtype": "Check",
+   "label": "Show Safety",
+   "fetch_from": "project.custom_dpr_show_safety",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "show_photos",
+   "fieldtype": "Check",
+   "label": "Show Photos",
+   "fetch_from": "project.custom_dpr_show_photos",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Daily Progress Report",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Suite",
+ "name": "Daily Progress Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Projects User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "report_date",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "track_changes": 1,
+ "naming_rule": "By script",
+ "title_field": "project_name",
+ "show_title_field_in_link": 0,
+ "search_fields": "project,project_code,report_date"
+}
