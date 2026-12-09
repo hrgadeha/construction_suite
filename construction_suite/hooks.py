@@ -50,9 +50,10 @@ doctype_js = {
 	"Quotation": "public/js/quotation.js",
 	"Opportunity": "public/js/opportunity.js",
 	"Budget": "public/js/budget.js",
-	"Project": "public/js/project.js",
+	"Project": ["public/js/project.js", "public/js/bulk_sub_tasks.js", "public/js/project_site_progress.js"],
+	"Task": ["public/js/task.js", "public/js/bulk_sub_tasks.js"],
 }
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_list_js = {"Project": "public/js/project_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -144,6 +145,8 @@ fixtures = [
 					"Pending Approval",
 					"Approved",
 					"Rejected",
+					"Returned",
+					"Cancelled",
 				],
 			]
 		],
@@ -157,6 +160,7 @@ fixtures = [
 				[
 					"Bill of Quantities Approval",
 					"Quotation Approval",
+					"Daily Progress Report Approval",
 				],
 			]
 		],
@@ -222,6 +226,14 @@ fixtures = [
 doc_events = {
 	"Sales Order": {
 		"on_submit": "construction_suite.construction_suite.api.sales_order.on_submit",
+	},
+	"Project": {
+		"validate": "construction_suite.construction_suite.api.site_progress.validate_project",
+		"on_update": "construction_suite.construction_suite.api.site_progress.on_update_project",
+	},
+	"Task": {
+		"validate": "construction_suite.construction_suite.api.site_progress.validate_task",
+		"on_update": "construction_suite.construction_suite.api.site_progress.on_update_task",
 	},
 }
 

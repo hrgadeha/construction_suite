@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 14:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "task",
+  "wbs_code",
+  "item",
+  "location",
+  "uom",
+  "column_break_qty",
+  "qty_today",
+  "previous_qty",
+  "cumulative_qty",
+  "planned_qty",
+  "percent_of_task",
+  "item_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task / Coring Point",
+   "options": "Task",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "wbs_code",
+   "fieldtype": "Data",
+   "label": "WBS Code",
+   "fetch_from": "task.custom_wbs_code",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Data",
+   "label": "Item",
+   "fetch_from": "task.subject",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Autocomplete",
+   "label": "Location / Grid",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "Unit",
+   "options": "UOM",
+   "fetch_from": "task.custom_progress_uom",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_break_qty",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qty_today",
+   "fieldtype": "Float",
+   "label": "Today",
+   "in_list_view": 1,
+   "columns": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "previous_qty",
+   "fieldtype": "Float",
+   "label": "Previous",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "cumulative_qty",
+   "fieldtype": "Float",
+   "label": "Cumulative",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "planned_qty",
+   "fieldtype": "Float",
+   "label": "Planned",
+   "fetch_from": "task.custom_planned_qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "percent_of_task",
+   "fieldtype": "Percent",
+   "label": "% of Task",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_status",
+   "fieldtype": "Select",
+   "label": "Item Status",
+   "options": "In Progress\nQA Hold\nCompleted",
+   "default": "In Progress",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "QA Hold puts the task in Pending Review until a later report marks it Completed."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Suite",
+ "name": "Daily Progress Work Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}
